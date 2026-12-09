@@ -96,7 +96,7 @@ public class HospitalAppSimple {
 
     static void showMenu() {
         System.out.println("""
-            ===== HOSPITAL APPOINTMENT MANAGEMENT =====
+             HOSPITAL APPOINTMENT MANAGEMENT 
             1. Display Doctors
             2. Search Doctor by Specialization
             3. Search Patient by ID
