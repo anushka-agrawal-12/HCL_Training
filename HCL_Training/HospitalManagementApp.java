@@ -5,7 +5,7 @@ import java.util.*;
 import java.util.concurrent.*;
 import java.util.stream.Collectors;
 
-public class HospitalAppSimple {
+public class HospitalManagementApp {
 
     static class Doctor {
         int id, fee;
@@ -226,13 +226,13 @@ public class HospitalAppSimple {
             System.out.println("No appointments.");
             return;
         }
-        appointments.forEach(HospitalAppSimple::printAppointment);
+        appointments.forEach(HospitalManagementApp::printAppointment);
     }
 
     static void searchAppointment() {
         int id = readInt("Appointment ID: ");
         appointments.stream().filter(a -> a.id == id).findFirst()
-            .ifPresentOrElse(HospitalAppSimple::printAppointment,
+            .ifPresentOrElse(HospitalManagementApp::printAppointment,
                 () -> System.out.println("Appointment not found."));
     }
 
@@ -255,7 +255,7 @@ public class HospitalAppSimple {
     static void todaysAppointments() {
         LocalDate today = LocalDate.now();
         appointments.stream().filter(a -> a.date.equals(today))
-            .forEach(HospitalAppSimple::printAppointment);
+            .forEach(HospitalManagementApp::printAppointment);
     }
 
     static long bookedCount() {
@@ -297,7 +297,7 @@ public class HospitalAppSimple {
         ExecutorService executor = Executors.newFixedThreadPool(2);
 
         Callable<Long> countTask = () -> bookedCount() + cancelledCount();
-        Callable<Long> revenueTask = HospitalAppSimple::revenue;
+        Callable<Long> revenueTask = HospitalManagementApp::revenue;
 
         Future<Long> countFuture = executor.submit(countTask);
         Future<Long> revenueFuture = executor.submit(revenueTask);
@@ -308,7 +308,7 @@ public class HospitalAppSimple {
             System.out.println("Revenue: Rs." + revenueFuture.get());
 
             CompletableFuture<Long> future = CompletableFuture
-                .supplyAsync(HospitalAppSimple::revenue)
+                .supplyAsync(HospitalManagementApp::revenue)
                 .thenApply(amount -> amount);
 
             future.thenAccept(amount ->
